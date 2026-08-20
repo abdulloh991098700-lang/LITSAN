@@ -17,7 +17,6 @@
             color: #333;
         }
 
-        /* Header / Navbar */
         header {
             background-color: #1e293b;
             color: white;
@@ -47,32 +46,16 @@
             margin-top: 2px;
         }
 
-        .search-box {
-            position: relative;
-            width: 100%;
-            max-width: 350px;
-        }
-
         .search-box input {
             width: 100%;
-            padding: 10px 15px 10px 35px;
+            max-width: 300px;
+            padding: 10px 15px;
             border-radius: 20px;
             border: none;
             outline: none;
             font-size: 14px;
         }
 
-        .search-box::before {
-            content: "🔍";
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 12px;
-            opacity: 0.6;
-        }
-
-        /* Filter buttons */
         .filters {
             background-color: #1e293b;
             padding: 0 5% 20px 5%;
@@ -99,7 +82,6 @@
             font-weight: bold;
         }
 
-        /* Products Grid */
         .container {
             padding: 30px 5%;
         }
@@ -203,99 +185,111 @@
             <p>Santexnika mahsulotlari katalogi</p>
         </div>
         <div class="search-box">
-            <input type="text" placeholder="Mahsulot qidirish...">
+            <input type="text" id="searchInput" placeholder="Mahsulot qidirish..." onkeyup="filterProducts()">
         </div>
     </header>
 
     <div class="filters">
-        <button class="filter-btn active">⚡ Barchasi</button>
-        <button class="filter-btn">🔧 Fittinglar</button>
-        <button class="filter-btn">🚰 Smesitellar</button>
-        <button class="filter-btn">🏺 Rakvinalar</button>
-        <button class="filter-btn">🟦 Quvurlar</button>
-        <button class="filter-btn">⚙️ Boshqa</button>
+        <button class="filter-btn active" onclick="filterCategory('all', this)">⚡ Barchasi</button>
+        <button class="filter-btn" onclick="filterCategory('fitting', this)">🔧 Fittinglar</button>
+        <button class="filter-btn" onclick="filterCategory('smesitel', this)">🚰 Smesitellar</button>
+        <button class="filter-btn" onclick="filterCategory('rakvina', this)">🏺 Rakvinalar</button>
+        <button class="filter-btn" onclick="filterCategory('quvur', this)">🟦 Quvurlar</button>
+        <button class="filter-btn" onclick="filterCategory('boshqa', this)">⚙️ Boshqa</button>
     </div>
 
     <div class="container">
-        <div class="products-grid">
-
-            <!-- 1-mahsulot -->
-            <div class="product-card">
-                <img src="https://via.placeholder.com/250x180" alt="Rakvina" class="product-img">
-                <div class="product-info">
-                    <span class="brand-tag">LITSAN</span>
-                    <h3 class="product-title">LITSAN Luxury Gold Rakvina</h3>
-                    <p class="product-desc">Hammom uchun zamonaviy rakvina</p>
-                    <span class="badge">🎨 Kulrang</span>
-                    <div class="card-buttons">
-                        <button class="btn-details">Batafsil</button>
-                        <button class="btn-image">🖼 Rasm</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 2-mahsulot -->
-            <div class="product-card">
-                <img src="https://via.placeholder.com/250x180" alt="Rakvina" class="product-img">
-                <div class="product-info">
-                    <span class="brand-tag">LITSAN</span>
-                    <h3 class="product-title">LITSAN Luxury White Rakvina</h3>
-                    <p class="product-desc">Hammom uchun zamonaviy rakvina</p>
-                    <span class="badge">🎨 Xrom</span>
-                    <div class="card-buttons">
-                        <button class="btn-details">Batafsil</button>
-                        <button class="btn-image">🖼 Rasm</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 3-mahsulot -->
-            <div class="product-card">
-                <img src="https://via.placeholder.com/250x180" alt="Rakvina" class="product-img">
-                <div class="product-info">
-                    <span class="brand-tag">LITSAN</span>
-                    <h3 class="product-title">LITSAN Luxury Black Rakvina</h3>
-                    <p class="product-desc">Hammom uchun zamonaviy rakvina</p>
-                    <span class="badge">🎨 Oq</span>
-                    <div class="card-buttons">
-                        <button class="btn-details">Batafsil</button>
-                        <button class="btn-image">🖼 Rasm</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 4-mahsulot -->
-            <div class="product-card">
-                <img src="https://via.placeholder.com/250x180" alt="Rakvina" class="product-img">
-                <div class="product-info">
-                    <span class="brand-tag">LITSAN</span>
-                    <h3 class="product-title">LITSAN Mini White Rakvina</h3>
-                    <p class="product-desc">Hammom uchun zamonaviy rakvina</p>
-                    <span class="badge">🎨 Oq</span>
-                    <div class="card-buttons">
-                        <button class="btn-details">Batafsil</button>
-                        <button class="btn-image">🖼 Rasm</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 5-mahsulot -->
-            <div class="product-card">
-                <img src="https://via.placeholder.com/250x180" alt="Rakvina" class="product-img">
-                <div class="product-info">
-                    <span class="brand-tag">LITSAN</span>
-                    <h3 class="product-title">LITSAN Mini Gray Rakvina</h3>
-                    <p class="product-desc">Hammom uchun zamonaviy rakvina</p>
-                    <span class="badge">🎨 Tilla rang</span>
-                    <div class="card-buttons">
-                        <button class="btn-details">Batafsil</button>
-                        <button class="btn-image">🖼 Rasm</button>
-                    </div>
-                </div>
-            </div>
-
+        <div class="products-grid" id="productsGrid">
+            <!-- JavaScript orqali 25+ ta mahsulot avtomatik chiqadi -->
         </div>
     </div>
 
+    <script>
+        // 25+ ta mahsulotlar ro'yxati
+        const products = [
+            // Rakvinalar (1-6)
+            { name: "LITSAN Luxury Gold Rakvina", category: "rakvina", color: "Kulrang / Oltin", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400" },
+            { name: "LITSAN Luxury White Rakvina", category: "rakvina", color: "Oq", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400" },
+            { name: "LITSAN Luxury Black Rakvina", category: "rakvina", color: "Qora", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400" },
+            { name: "LITSAN Mini White Rakvina", category: "rakvina", color: "Oq", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400" },
+            { name: "LITSAN Mini Gray Rakvina", category: "rakvina", color: "Tilla rang", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400" },
+            { name: "LITSAN Oval Premium Rakvina", category: "rakvina", color: "Marmar", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400" },
+
+            // Smesitellar (7-12)
+            { name: "LITSAN Modern Smesitel Black", category: "smesitel", color: "Matovy Qora", img: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=400" },
+            { name: "LITSAN Chrome Classic Smesitel", category: "smesitel", color: "Xrom", img: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=400" },
+            { name: "LITSAN Kitchen Flex Smesitel", category: "smesitel", color: "Kulrang", img: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=400" },
+            { name: "LITSAN Gold Waterfall Smesitel", category: "smesitel", color: "Oltin", img: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=400" },
+            { name: "LITSAN Sensor Smesitel", category: "smesitel", color: "Xrom", img: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=400" },
+            { name: "LITSAN Shower Thermostat Smesitel", category: "smesitel", color: "Qora", img: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=400" },
+
+            // Fittinglar (13-18)
+            { name: "LITSAN Brass Coupling 20mm", category: "fitting", color: "Latun", img: "https://via.placeholder.com/300x200?text=Fitting+20mm" },
+            { name: "LITSAN PPR Elbow 90 Degree", category: "fitting", color: "Oq", img: "https://via.placeholder.com/300x200?text=PPR+Elbow" },
+            { name: "LITSAN Tee Connector 25mm", category: "fitting", color: "Oq", img: "https://via.placeholder.com/300x200?text=Tee+Connector" },
+            { name: "LITSAN Ball Valve 1/2", category: "fitting", color: "Qizil / Latun", img: "https://via.placeholder.com/300x200?text=Ball+Valve" },
+            { name: "LITSAN Metal-Plastic Adaptor", category: "fitting", color: "Xrom", img: "https://via.placeholder.com/300x200?text=Adaptor" },
+            { name: "LITSAN Union Nut Set", category: "fitting", color: "Latun", img: "https://via.placeholder.com/300x200?text=Union+Nut" },
+
+            // Quvurlar (19-22)
+            { name: "LITSAN PPR Pipe 20mm (4m)", category: "quvur", color: "Oq / Yashil", img: "https://via.placeholder.com/300x200?text=PPR+Pipe+20mm" },
+            { name: "LITSAN Reinforced Pipe 25mm", category: "quvur", color: "Alyumin", img: "https://via.placeholder.com/300x200?text=Reinforced+Pipe" },
+            { name: "LITSAN Sewer Pipe 110mm", category: "quvur", color: "Kulrang", img: "https://via.placeholder.com/300x200?text=Sewer+Pipe+110mm" },
+            { name: "LITSAN Flexible Hose 50cm", category: "quvur", color: "Metall", img: "https://via.placeholder.com/300x200?text=Flexible+Hose" },
+
+            // Boshqa (23-26)
+            { name: "LITSAN Floor Drain Trap", category: "boshqa", color: "Nikel", img: "https://via.placeholder.com/300x200?text=Floor+Drain" },
+            { name: "LITSAN Siphon for Sink", category: "boshqa", color: "Oq Plastik", img: "https://via.placeholder.com/300x200?text=Siphon" },
+            { name: "LITSAN Teflon Tape Roll", category: "boshqa", color: "Sariq/Oq", img: "https://via.placeholder.com/300x200?text=Teflon+Tape" },
+            { name: "LITSAN Silicone Sealant Clear", category: "boshqa", color: "Shaffof", img: "https://via.placeholder.com/300x200?text=Silicone+Sealant" }
+        ];
+
+        // Mahsulotlarni ekranga chiqarish
+        function renderProducts(items) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            
+            items.forEach(p => {
+                grid.innerHTML += `
+                    <div class="product-card">
+                        <img src="${p.img}" alt="${p.name}" class="product-img">
+                        <div class="product-info">
+                            <span class="brand-tag">LITSAN</span>
+                            <h3 class="product-title">${p.name}</h3>
+                            <p class="product-desc">Hammom va oshxona uchun yuqori sifatli mahsulot</p>
+                            <span class="badge">🎨 ${p.color}</span>
+                            <div class="card-buttons">
+                                <button class="btn-details">Batafsil</button>
+                                <button class="btn-image">🖼 Rasm</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Kategoriya bo'yicha saralash
+        function filterCategory(cat, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if (cat === 'all') {
+                renderProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === cat);
+                renderProducts(filtered);
+            }
+        }
+
+        // Qidiruv funksiyasi
+        function filterProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = products.filter(p => p.name.toLowerCase().includes(query));
+            renderProducts(filtered);
+        }
+
+        // Boshlanishida barcha mahsulotlarni chiqarish
+        renderProducts(products);
+    </script>
 </body>
 </html>
