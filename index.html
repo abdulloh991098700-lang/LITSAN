@@ -73,10 +73,10 @@
             cursor: pointer;
             font-size: 13px;
             white-space: nowrap;
-            transition: 0.2s;
+            transition: all 0.3s ease;
         }
 
-        .filter-btn.active {
+        .filter-btn.active, .filter-btn:hover {
             background-color: #eab308;
             color: #0f172a;
             font-weight: bold;
@@ -92,6 +92,7 @@
             gap: 20px;
         }
 
+        /* Mishka olib borilganda qimirlaydigan karta */
         .product-card {
             background: white;
             border-radius: 16px;
@@ -99,6 +100,14 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
             display: flex;
             flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        /* Mishka olib kelingandagi effekt (ko'tarilishi) */
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
         }
 
         .product-img {
@@ -106,6 +115,11 @@
             height: 180px;
             object-fit: cover;
             background-color: #e2e8f0;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.03);
         }
 
         .product-info {
@@ -162,6 +176,11 @@
             font-size: 12px;
             font-weight: bold;
             cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-details:hover {
+            background-color: #1e293b;
         }
 
         .btn-image {
@@ -174,6 +193,12 @@
             font-size: 12px;
             font-weight: bold;
             cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-image:hover {
+            background-color: #ca8a04;
+            color: white;
         }
     </style>
 </head>
@@ -199,52 +224,33 @@
     </div>
 
     <div class="container">
-        <div class="products-grid" id="productsGrid">
-            <!-- JavaScript orqali 25+ ta mahsulot avtomatik chiqadi -->
-        </div>
+        <div class="products-grid" id="productsGrid"></div>
     </div>
 
     <script>
-        // 25+ ta mahsulotlar ro'yxati
+        // Mahsulotlar (Nomi o'zgartirildi va rasmlar to'g'rilandi)
         const products = [
-            // Rakvinalar (1-6)
-            { name: "LITSAN Luxury Gold Rakvina", category: "rakvina", color: "Kulrang / Oltin", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400" },
-            { name: "LITSAN Luxury White Rakvina", category: "rakvina", color: "Oq", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400" },
-            { name: "LITSAN Luxury Black Rakvina", category: "rakvina", color: "Qora", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400" },
-            { name: "LITSAN Mini White Rakvina", category: "rakvina", color: "Oq", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400" },
-            { name: "LITSAN Mini Gray Rakvina", category: "rakvina", color: "Tilla rang", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400" },
-            { name: "LITSAN Oval Premium Rakvina", category: "rakvina", color: "Marmar", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400" },
+            // Rakvinalar
+            { name: "Luxury Gold Rakvina", category: "rakvina", color: "Kulrang / Oltin", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400" },
+            { name: "Luxury White Rakvina", category: "rakvina", color: "Oq", img: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=400" },
+            { name: "Luxury Black Rakvina", category: "rakvina", color: "Qora", img: "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=400" },
+            { name: "Mini White Rakvina", category: "rakvina", color: "Oq", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400" },
 
-            // Smesitellar (7-12)
-            { name: "LITSAN Modern Smesitel Black", category: "smesitel", color: "Matovy Qora", img: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=400" },
-            { name: "LITSAN Chrome Classic Smesitel", category: "smesitel", color: "Xrom", img: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=400" },
-            { name: "LITSAN Kitchen Flex Smesitel", category: "smesitel", color: "Kulrang", img: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=400" },
-            { name: "LITSAN Gold Waterfall Smesitel", category: "smesitel", color: "Oltin", img: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=400" },
-            { name: "LITSAN Sensor Smesitel", category: "smesitel", color: "Xrom", img: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=400" },
-            { name: "LITSAN Shower Thermostat Smesitel", category: "smesitel", color: "Qora", img: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=400" },
+            // Smesitellar
+            { name: "Modern Smesitel Black", category: "smesitel", color: "Matovy Qora", img: "https://images.unsplash.com/photo-1595878715977-2e8f8df18ea8?w=400" },
+            { name: "Chrome Classic Smesitel", category: "smesitel", color: "Xrom", img: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400" },
+            { name: "Gold Waterfall Smesitel", category: "smesitel", color: "Oltin", img: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=400" },
 
-            // Fittinglar (13-18)
-            { name: "LITSAN Brass Coupling 20mm", category: "fitting", color: "Latun", img: "https://via.placeholder.com/300x200?text=Fitting+20mm" },
-            { name: "LITSAN PPR Elbow 90 Degree", category: "fitting", color: "Oq", img: "https://via.placeholder.com/300x200?text=PPR+Elbow" },
-            { name: "LITSAN Tee Connector 25mm", category: "fitting", color: "Oq", img: "https://via.placeholder.com/300x200?text=Tee+Connector" },
-            { name: "LITSAN Ball Valve 1/2", category: "fitting", color: "Qizil / Latun", img: "https://via.placeholder.com/300x200?text=Ball+Valve" },
-            { name: "LITSAN Metal-Plastic Adaptor", category: "fitting", color: "Xrom", img: "https://via.placeholder.com/300x200?text=Adaptor" },
-            { name: "LITSAN Union Nut Set", category: "fitting", color: "Latun", img: "https://via.placeholder.com/300x200?text=Union+Nut" },
+            // Fittinglar
+            { name: "Brass Coupling 20mm", category: "fitting", color: "Latun", img: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=400" },
+            { name: "PPR Elbow 90 Degree", category: "fitting", color: "Oq", img: "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=400" },
+            { name: "Ball Valve 1/2", category: "fitting", color: "Qizil / Latun", img: "https://images.unsplash.com/photo-1581092335397-9583fe92d232?w=400" },
 
-            // Quvurlar (19-22)
-            { name: "LITSAN PPR Pipe 20mm (4m)", category: "quvur", color: "Oq / Yashil", img: "https://via.placeholder.com/300x200?text=PPR+Pipe+20mm" },
-            { name: "LITSAN Reinforced Pipe 25mm", category: "quvur", color: "Alyumin", img: "https://via.placeholder.com/300x200?text=Reinforced+Pipe" },
-            { name: "LITSAN Sewer Pipe 110mm", category: "quvur", color: "Kulrang", img: "https://via.placeholder.com/300x200?text=Sewer+Pipe+110mm" },
-            { name: "LITSAN Flexible Hose 50cm", category: "quvur", color: "Metall", img: "https://via.placeholder.com/300x200?text=Flexible+Hose" },
-
-            // Boshqa (23-26)
-            { name: "LITSAN Floor Drain Trap", category: "boshqa", color: "Nikel", img: "https://via.placeholder.com/300x200?text=Floor+Drain" },
-            { name: "LITSAN Siphon for Sink", category: "boshqa", color: "Oq Plastik", img: "https://via.placeholder.com/300x200?text=Siphon" },
-            { name: "LITSAN Teflon Tape Roll", category: "boshqa", color: "Sariq/Oq", img: "https://via.placeholder.com/300x200?text=Teflon+Tape" },
-            { name: "LITSAN Silicone Sealant Clear", category: "boshqa", color: "Shaffof", img: "https://via.placeholder.com/300x200?text=Silicone+Sealant" }
+            // Quvurlar
+            { name: "PPR Pipe 20mm (4m)", category: "quvur", color: "Oq / Yashil", img: "https://images.unsplash.com/photo-1542013936693-884638332954?w=400" },
+            { name: "Sewer Pipe 110mm", category: "quvur", color: "Kulrang", img: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400" }
         ];
 
-        // Mahsulotlarni ekranga chiqarish
         function renderProducts(items) {
             const grid = document.getElementById('productsGrid');
             grid.innerHTML = '';
@@ -268,7 +274,6 @@
             });
         }
 
-        // Kategoriya bo'yicha saralash
         function filterCategory(cat, btn) {
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
@@ -281,14 +286,12 @@
             }
         }
 
-        // Qidiruv funksiyasi
         function filterProducts() {
             const query = document.getElementById('searchInput').value.toLowerCase();
             const filtered = products.filter(p => p.name.toLowerCase().includes(query));
             renderProducts(filtered);
         }
 
-        // Boshlanishida barcha mahsulotlarni chiqarish
         renderProducts(products);
     </script>
 </body>
