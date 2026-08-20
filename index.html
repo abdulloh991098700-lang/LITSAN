@@ -1,1 +1,301 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LITSAN — Santexnika katalogi</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
+        body {
+            background-color: #f4f6f8;
+            color: #333;
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: #1e293b;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-area h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo-area h1 span {
+            color: #eab308;
+            font-size: 16px;
+            vertical-align: super;
+        }
+
+        .logo-area p {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px 10px 35px;
+            border-radius: 20px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-box::before {
+            content: "🔍";
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            opacity: 0.6;
+        }
+
+        /* Filter buttons */
+        .filters {
+            background-color: #1e293b;
+            padding: 0 5% 20px 5%;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+        }
+
+        .filter-btn {
+            background-color: #334155;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .filter-btn.active {
+            background-color: #eab308;
+            color: #0f172a;
+            font-weight: bold;
+        }
+
+        /* Products Grid */
+        .container {
+            padding: 30px 5%;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background-color: #e2e8f0;
+        }
+
+        .product-info {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .brand-tag {
+            font-size: 11px;
+            color: #eab308;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .product-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 4px 0;
+        }
+
+        .product-desc {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            align-self: flex-start;
+            background-color: #f1f5f9;
+            color: #475569;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .card-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .btn-details {
+            flex: 1;
+            background-color: #0f172a;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-image {
+            flex: 1;
+            background-color: #eab308;
+            color: #0f172a;
+            border: none;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <h1>LITSAN <span>®</span></h1>
+            <p>Santexnika mahsulotlari katalogi</p>
+        </div>
+        <div class="search-box">
+            <input type="text" placeholder="Mahsulot qidirish...">
+        </div>
+    </header>
+
+    <div class="filters">
+        <button class="filter-btn active">⚡ Barchasi</button>
+        <button class="filter-btn">🔧 Fittinglar</button>
+        <button class="filter-btn">🚰 Smesitellar</button>
+        <button class="filter-btn">🏺 Rakvinalar</button>
+        <button class="filter-btn">🟦 Quvurlar</button>
+        <button class="filter-btn">⚙️ Boshqa</button>
+    </div>
+
+    <div class="container">
+        <div class="products-grid">
+
+            <!-- 1-mahsulot -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/250x180" alt="Rakvina" class="product-img">
+                <div class="product-info">
+                    <span class="brand-tag">LITSAN</span>
+                    <h3 class="product-title">LITSAN Luxury Gold Rakvina</h3>
+                    <p class="product-desc">Hammom uchun zamonaviy rakvina</p>
+                    <span class="badge">🎨 Kulrang</span>
+                    <div class="card-buttons">
+                        <button class="btn-details">Batafsil</button>
+                        <button class="btn-image">🖼 Rasm</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2-mahsulot -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/250x180" alt="Rakvina" class="product-img">
+                <div class="product-info">
+                    <span class="brand-tag">LITSAN</span>
+                    <h3 class="product-title">LITSAN Luxury White Rakvina</h3>
+                    <p class="product-desc">Hammom uchun zamonaviy rakvina</p>
+                    <span class="badge">🎨 Xrom</span>
+                    <div class="card-buttons">
+                        <button class="btn-details">Batafsil</button>
+                        <button class="btn-image">🖼 Rasm</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-mahsulot -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/250x180" alt="Rakvina" class="product-img">
+                <div class="product-info">
+                    <span class="brand-tag">LITSAN</span>
+                    <h3 class="product-title">LITSAN Luxury Black Rakvina</h3>
+                    <p class="product-desc">Hammom uchun zamonaviy rakvina</p>
+                    <span class="badge">🎨 Oq</span>
+                    <div class="card-buttons">
+                        <button class="btn-details">Batafsil</button>
+                        <button class="btn-image">🖼 Rasm</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4-mahsulot -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/250x180" alt="Rakvina" class="product-img">
+                <div class="product-info">
+                    <span class="brand-tag">LITSAN</span>
+                    <h3 class="product-title">LITSAN Mini White Rakvina</h3>
+                    <p class="product-desc">Hammom uchun zamonaviy rakvina</p>
+                    <span class="badge">🎨 Oq</span>
+                    <div class="card-buttons">
+                        <button class="btn-details">Batafsil</button>
+                        <button class="btn-image">🖼 Rasm</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5-mahsulot -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/250x180" alt="Rakvina" class="product-img">
+                <div class="product-info">
+                    <span class="brand-tag">LITSAN</span>
+                    <h3 class="product-title">LITSAN Mini Gray Rakvina</h3>
+                    <p class="product-desc">Hammom uchun zamonaviy rakvina</p>
+                    <span class="badge">🎨 Tilla rang</span>
+                    <div class="card-buttons">
+                        <button class="btn-details">Batafsil</button>
+                        <button class="btn-image">🖼 Rasm</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
